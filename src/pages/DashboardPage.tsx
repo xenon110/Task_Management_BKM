@@ -117,7 +117,7 @@ const DashboardPage = () => {
       </div>
 
       {/* Main Content Scrollable Container */}
-      <div className="flex-1 overflow-y-auto p-8 custom-scrollbar">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 custom-scrollbar">
         <div className="max-w-[1600px] mx-auto space-y-8 pb-12">
           
           {/* Top Metric Cards (Dynamic Across All Sectors) */}

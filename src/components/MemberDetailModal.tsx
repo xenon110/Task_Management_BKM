@@ -432,22 +432,22 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
   const isTerminated = user.status === 'terminated';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[90vh] text-gray-800 animate-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
+      <div className="bg-white w-full max-w-4xl rounded-2xl shadow-2xl border border-gray-200 overflow-hidden flex flex-col max-h-[92vh] sm:max-h-[90vh] text-gray-800 animate-in zoom-in-95 duration-200">
 
         {/* Header */}
-        <div className="relative px-6 py-5 bg-gradient-to-r from-gray-900 via-[#1e1b4b] to-purple-900 text-white flex items-start justify-between shrink-0">
-          <div className="flex items-center space-x-4">
-            <div className="w-14 h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-xl font-bold shadow-inner uppercase overflow-hidden">
+        <div className="relative px-4 sm:px-6 py-4 sm:py-5 bg-gradient-to-r from-gray-900 via-[#1e1b4b] to-purple-900 text-white flex items-start justify-between gap-3 shrink-0">
+          <div className="flex items-start sm:items-center space-x-3 sm:space-x-4 min-w-0">
+            <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center text-lg sm:text-xl font-bold shadow-inner uppercase overflow-hidden flex-shrink-0">
               {user.avatar_url ? (
                 <img src={user.avatar_url} alt={user.name} className="w-full h-full object-cover" />
               ) : (
                 (user.name || user.email || 'U').substring(0, 2).toUpperCase()
               )}
             </div>
-            <div>
-              <div className="flex items-center space-x-2.5">
-                <h2 className="text-xl font-bold tracking-tight text-white">{user.name || 'Unknown User'}</h2>
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white truncate">{user.name || 'Unknown User'}</h2>
                 <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-semibold uppercase tracking-wider ${isTerminated
                     ? 'bg-red-500/20 text-red-300 border border-red-500/40'
                     : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
@@ -523,11 +523,11 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         )}
 
         {/* Tab Navigation */}
-        <div className="flex items-center justify-between px-6 pt-4 border-b border-gray-100 bg-gray-50/50">
-          <div className="flex space-x-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 px-4 sm:px-6 pt-3 sm:pt-4 border-b border-gray-100 bg-gray-50/50 shrink-0">
+          <div className="flex space-x-4 sm:space-x-6 overflow-x-auto whitespace-nowrap scrollbar-none">
             <button
               onClick={() => setActiveTab('attendance')}
-              className={`pb-3 font-semibold text-xs flex items-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'attendance'
+              className={`pb-3 font-semibold text-xs flex items-center gap-2 border-b-2 transition-all cursor-pointer flex-shrink-0 ${activeTab === 'attendance'
                   ? 'border-brand text-brand font-bold'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
                 }`}
@@ -537,7 +537,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
             </button>
             <button
               onClick={() => setActiveTab('tasks')}
-              className={`pb-3 font-semibold text-xs flex items-center gap-2 border-b-2 transition-all cursor-pointer ${activeTab === 'tasks'
+              className={`pb-3 font-semibold text-xs flex items-center gap-2 border-b-2 transition-all cursor-pointer flex-shrink-0 ${activeTab === 'tasks'
                   ? 'border-brand text-brand font-bold'
                   : 'border-transparent text-gray-500 hover:text-gray-900'
                 }`}
@@ -566,17 +566,17 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-5 sm:space-y-6">
           {activeTab === 'attendance' ? (
             <div className="space-y-6">
               {/* Annual Leave Tracker Card — Dynamic */}
               <div className="p-4 rounded-xl bg-gradient-to-r from-purple-900/10 via-indigo-900/10 to-purple-900/10 border border-purple-200/80 shadow-xs flex flex-col justify-between">
-                <div className="flex items-center justify-between">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-purple-900 flex items-center gap-1.5">
                     <Calendar size={15} className="text-purple-600" />
                     Annual Leave Summary ({new Date().getFullYear()})
                   </span>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {loadingLeaveBalance && (
                       <span className="text-[10px] text-purple-500 animate-pulse font-medium">Syncing...</span>
                     )}
@@ -595,7 +595,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                     )}
                   </div>
                 </div>
-                <div className="mt-3 flex items-baseline justify-between">
+                <div className="mt-3 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2">
                   <div>
                     <span className="text-2xl font-black text-purple-950">{totalPaidLeavesTaken} <span className="text-lg text-purple-700 font-semibold">/ {allowedLeaves}</span></span>
                     <span className="text-xs font-medium text-purple-600 ml-2">Paid Days Taken</span>
@@ -720,7 +720,7 @@ export const MemberDetailModal: React.FC<MemberDetailModalProps> = ({
                   </div>
                 ) : (
                   <div className="overflow-x-auto max-h-64 overflow-y-auto">
-                    <table className="w-full text-left text-xs border-collapse">
+                    <table className="w-full min-w-[600px] text-left text-xs border-collapse">
                       <thead className="sticky top-0 bg-gray-50/90 backdrop-blur-xs border-b border-gray-100 text-gray-500 font-bold uppercase text-[10px]">
                         <tr>
                           <th className="px-4 py-2.5">Date</th>
