@@ -17,8 +17,7 @@ function createWindow() {
   // In production, load the bundled React app HTML file
   // For development, point to the Vite dev server
   if (app.isPackaged) {
-    // 🔴 TODO: Replace this URL with your actual deployed Vercel/Netlify URL
-    const LIVE_APP_URL = 'https://your-bkm-attendance-app.vercel.app';
+    const LIVE_APP_URL = 'https://bkm-task-management.vercel.app';
     mainWindow.loadURL(LIVE_APP_URL);
   } else {
     const startUrl = process.env.ELECTRON_START_URL || 'http://localhost:5174';

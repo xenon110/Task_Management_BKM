@@ -168,6 +168,7 @@ ${employeeName}`;
   const [adminSearch, setAdminSearch] = useState('');
   const [adminMonth, setAdminMonth] = useState(new Date().getMonth() + 1); // 1-12
   const [adminYear, setAdminYear] = useState(new Date().getFullYear());
+  const [todayStatusFilter, setTodayStatusFilter] = useState<'all' | 'present' | 'absent' | 'leave' | 'loggedIn' | 'outForLunch' | 'notReturnedLunch'>('all');
 
   const isAdmin = currentUser?.role === 'owner' || currentUser?.role === 'developer'; // Owner and Developer get admin rights
   const isOwner = currentUser?.role === 'owner'; // Owners bypass attendance marking
@@ -939,7 +940,7 @@ ${employeeName}`;
       </div>
 
       {/* Main Panel Content */}
-      <div className="flex-1 overflow-y-auto p-8 max-w-[1200px] w-full mx-auto">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 max-w-[1200px] w-full mx-auto">
 
         {/* TAB 1: CLOCK SYSTEM */}
         {activeTab === 'clock' && (
@@ -1158,10 +1159,10 @@ ${employeeName}`;
         {/* TAB 2: HISTORY LOGS */}
         {activeTab === 'history' && (
           <div className="space-y-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
 
               {/* Toolbar */}
-              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+              <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-6">
                 <div className="flex flex-wrap items-center gap-2">
                   <button
                     onClick={() => setHistoryFilter('today')}
@@ -1189,55 +1190,55 @@ ${employeeName}`;
                   </button>
                 </div>
 
-                <div className="flex items-center gap-3">
+                <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto">
                   {isAdmin && (
-                    <div className="relative group">
+                    <div className="relative group w-full sm:w-44">
                       <Search size={14} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-gray-600" />
                       <input
                         type="text"
                         placeholder="Search employee..."
                         value={searchName}
                         onChange={(e) => setSearchName(e.target.value)}
-                        className="pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-md text-xs outline-none focus:border-brand transition-all shadow-sm w-44"
+                        className="pl-9 pr-3 py-1.5 bg-white border border-gray-200 rounded-md text-xs outline-none focus:border-brand transition-all shadow-sm w-full"
                       />
                     </div>
                   )}
 
                   <Link
                     to="/calendar"
-                    className="flex items-center px-3 py-1.5 bg-[#aa3bff] hover:opacity-95 text-white text-xs font-bold rounded-lg shadow-sm transition-all"
+                    className="flex items-center px-3 py-1.5 bg-[#aa3bff] hover:opacity-95 text-white text-xs font-bold rounded-lg shadow-sm transition-all whitespace-nowrap"
                   >
-                    <Calendar size={14} className="mr-1.5" /> View Workday Calendar
+                    <Calendar size={14} className="mr-1.5 flex-shrink-0" /> View Workday Calendar
                   </Link>
 
                   <button
                     onClick={() => setSelectedDetailedUser(currentUser)}
-                    className="flex items-center px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-lg shadow-sm transition-all"
+                    className="flex items-center px-3 py-1.5 bg-gray-100 hover:bg-gray-200 text-gray-700 text-xs font-bold rounded-lg shadow-sm transition-all whitespace-nowrap"
                   >
-                    <FileText size={14} className="mr-1.5" /> Table Logs
+                    <FileText size={14} className="mr-1.5 flex-shrink-0" /> Table Logs
                   </button>
 
                   {isAdmin && (
                     <button
                       onClick={() => setShowHolidayModal(true)}
-                      className="flex items-center px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
+                      className="flex items-center px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-colors whitespace-nowrap"
                     >
-                      <Calendar size={14} className="mr-1.5" /> Manage Holidays ({publicHolidays.length})
+                      <Calendar size={14} className="mr-1.5 flex-shrink-0" /> Manage Holidays ({publicHolidays.length})
                     </button>
                   )}
 
                   <button
                     onClick={handleCSVExport}
-                    className="flex items-center px-3 py-1.5 bg-[#10b981] hover:bg-[#059669] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors"
+                    className="flex items-center px-3 py-1.5 bg-[#10b981] hover:bg-[#059669] text-white text-xs font-semibold rounded-lg shadow-sm transition-colors whitespace-nowrap"
                   >
-                    <FileSpreadsheet size={14} className="mr-1.5" /> Export CSV
+                    <FileSpreadsheet size={14} className="mr-1.5 flex-shrink-0" /> Export CSV
                   </button>
                 </div>
               </div>
 
               {/* Custom Date Selector */}
               {historyFilter === 'custom' && (
-                <div className="flex items-center space-x-3 bg-gray-50/50 p-4 rounded-xl border border-gray-100 mb-6 w-fit animate-in fade-in duration-200">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-3 bg-gray-50/50 p-4 rounded-xl border border-gray-100 mb-6 w-full sm:w-fit animate-in fade-in duration-200">
                   <div className="flex items-center space-x-2">
                     <label className="text-xs text-gray-500 font-medium">Start:</label>
                     <input
@@ -1413,56 +1414,100 @@ ${employeeName}`;
           <div className="space-y-6">
 
             {/* Live Today Summary Grid */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <div className="flex items-center justify-between mb-4">
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                 <h3 className="font-bold text-gray-950 text-[15px]">Today's Realtime Status (Workspace-wide)</h3>
 
                 <button
                   onClick={() => setShowLeaveModal(true)}
-                  className="flex items-center px-3.5 py-2 bg-brand hover:opacity-95 text-white text-xs font-bold rounded-lg shadow-sm transition-opacity"
+                  className="flex items-center justify-center px-3.5 py-2 bg-brand hover:opacity-95 text-white text-xs font-bold rounded-lg shadow-sm transition-opacity self-start sm:self-auto whitespace-nowrap"
                 >
                   <Plus size={14} className="mr-1.5" /> Mark Employee Leave
                 </button>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
-                <div className="bg-green-50 border border-green-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'present' ? 'all' : 'present')}
+                  className={`bg-green-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'present' ? 'border-green-500 ring-2 ring-green-400 shadow-sm' : 'border-green-100'}`}
+                >
                   <span className="text-xs text-green-700 font-bold">Present Today</span>
                   <p className="text-3xl font-black text-green-800 mt-1">{adminStats.today.present}</p>
-                </div>
+                </button>
 
-                <div className="bg-red-50 border border-red-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'absent' ? 'all' : 'absent')}
+                  className={`bg-red-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'absent' ? 'border-red-500 ring-2 ring-red-400 shadow-sm' : 'border-red-100'}`}
+                >
                   <span className="text-xs text-red-700 font-bold">Absent Today</span>
                   <p className="text-3xl font-black text-red-800 mt-1">{adminStats.today.absent}</p>
-                </div>
+                </button>
 
-                <div className="bg-orange-50 border border-orange-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'leave' ? 'all' : 'leave')}
+                  className={`bg-orange-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'leave' ? 'border-orange-500 ring-2 ring-orange-400 shadow-sm' : 'border-orange-100'}`}
+                >
                   <span className="text-xs text-orange-700 font-bold">On Leave Today</span>
                   <p className="text-3xl font-black text-orange-800 mt-1">{adminStats.today.leave}</p>
-                </div>
+                </button>
 
-                <div className="bg-teal-50 border border-teal-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'loggedIn' ? 'all' : 'loggedIn')}
+                  className={`bg-teal-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'loggedIn' ? 'border-teal-500 ring-2 ring-teal-400 shadow-sm' : 'border-teal-100'}`}
+                >
                   <span className="text-xs text-teal-700 font-bold">Active Logins</span>
                   <p className="text-3xl font-black text-teal-800 mt-1">{adminStats.today.loggedIn}</p>
-                </div>
+                </button>
 
-                <div className="bg-yellow-50 border border-yellow-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'outForLunch' ? 'all' : 'outForLunch')}
+                  className={`bg-yellow-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'outForLunch' ? 'border-yellow-500 ring-2 ring-yellow-400 shadow-sm' : 'border-yellow-100'}`}
+                >
                   <span className="text-xs text-yellow-700 font-bold">Out for Lunch</span>
                   <p className="text-3xl font-black text-yellow-800 mt-1">{adminStats.today.outForLunch}</p>
-                </div>
+                </button>
 
-                <div className="bg-rose-50 border border-rose-100 p-4 rounded-xl text-center">
+                <button
+                  type="button"
+                  onClick={() => setTodayStatusFilter(prev => prev === 'notReturnedLunch' ? 'all' : 'notReturnedLunch')}
+                  className={`bg-rose-50 border p-4 rounded-xl text-center transition-all cursor-pointer hover:shadow-md ${todayStatusFilter === 'notReturnedLunch' ? 'border-rose-500 ring-2 ring-rose-400 shadow-sm' : 'border-rose-100'}`}
+                >
                   <span className="text-xs text-rose-700 font-bold">Overdue Lunch</span>
                   <p className="text-3xl font-black text-rose-800 mt-1">{adminStats.today.notReturnedLunch}</p>
-                </div>
+                </button>
               </div>
             </div>
 
             {/* Employee Directory grid list */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h3 className="font-bold text-gray-900 text-sm mb-4">Workspace Employee Directory list</h3>
+            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <h3 className="font-bold text-gray-900 text-sm">Workspace Employee Directory list</h3>
+                {todayStatusFilter !== 'all' && (
+                  <button
+                    type="button"
+                    onClick={() => setTodayStatusFilter('all')}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-brand/10 text-brand border border-brand/20 hover:bg-brand/20 transition-colors cursor-pointer"
+                  >
+                    <span>
+                      Filtered by:{' '}
+                      {todayStatusFilter === 'present' ? 'Present Today'
+                        : todayStatusFilter === 'absent' ? 'Absent Today'
+                        : todayStatusFilter === 'leave' ? 'On Leave Today'
+                        : todayStatusFilter === 'loggedIn' ? 'Active Logins'
+                        : todayStatusFilter === 'outForLunch' ? 'Out for Lunch'
+                        : 'Overdue Lunch'}
+                    </span>
+                    <X size={13} />
+                  </button>
+                )}
+              </div>
 
-              <div className="flex items-center space-x-3 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100 w-fit">
+              <div className="flex flex-col sm:flex-row sm:items-center gap-3 mb-6 bg-gray-50 p-4 rounded-xl border border-gray-100 w-full sm:w-fit">
                 <div className="flex items-center space-x-2">
                   <label className="text-xs text-gray-600 font-bold">Filter Month:</label>
                   <select
@@ -1519,7 +1564,23 @@ ${employeeName}`;
                   </thead>
                   <tbody className="divide-y divide-gray-50">
                     {workspaceUsers
-                      .filter(u => u?.name?.toLowerCase().includes(adminSearch.toLowerCase()))
+                      .filter(u => {
+                        if (!u?.name?.toLowerCase().includes(adminSearch.toLowerCase())) return false;
+                        if (todayStatusFilter === 'all') return true;
+                        const todayRec = records.find(r => r.date === todayStr && r.user_id === u.id);
+                        if (todayStatusFilter === 'present') return todayRec?.status === 'Present';
+                        if (todayStatusFilter === 'leave') return todayRec?.status === 'Leave';
+                        if (todayStatusFilter === 'absent') return !todayRec || (todayRec.status !== 'Present' && todayRec.status !== 'Leave');
+                        if (todayStatusFilter === 'loggedIn') return Boolean(todayRec?.login_time && !todayRec?.logout_time);
+                        if (todayStatusFilter === 'outForLunch') return Boolean(todayRec?.lunch_out_time && !todayRec?.lunch_in_time);
+                        if (todayStatusFilter === 'notReturnedLunch') {
+                          if (todayRec?.lunch_out_time && !todayRec?.lunch_in_time) {
+                            return (Date.now() - new Date(todayRec.lunch_out_time).getTime()) > 3600000;
+                          }
+                          return false;
+                        }
+                        return true;
+                      })
                       .map(u => {
                         if (!u) return null;
 
@@ -1650,7 +1711,7 @@ ${employeeName}`;
 
                 <div>
                   <label className="block text-xs font-semibold text-gray-600 mb-1.5">Leave Classification</label>
-                  <div className="grid grid-cols-3 gap-2.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                     <label className={`flex flex-col items-center justify-center p-2 rounded-xl border cursor-pointer text-xs font-semibold text-center transition-all ${
                       leaveType === 'Not Specified'
                         ? 'border-gray-500 bg-gray-100 text-gray-900 shadow-xs ring-1 ring-gray-400 font-bold'
@@ -1707,7 +1768,7 @@ ${employeeName}`;
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs font-semibold text-gray-600 mb-1.5">From Date</label>
                     <input
@@ -1798,7 +1859,7 @@ ${employeeName}`;
               </div>
 
               {/* Form Input fields */}
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-[11px] font-bold text-gray-500 uppercase mb-1">From Date</label>
                   <input

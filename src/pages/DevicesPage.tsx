@@ -63,7 +63,7 @@ const DevicesPage = () => {
 
   return (
     <div className="flex-1 flex flex-col h-full bg-gray-50 overflow-hidden">
-      <div className="bg-white border-b border-gray-200 px-6 py-4 flex items-center justify-between flex-shrink-0">
+      <div className="bg-white border-b border-gray-200 px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 flex-shrink-0">
         <div>
           <h1 className="text-xl font-bold text-gray-900 flex items-center">
             <Monitor className="mr-2 text-brand" size={24} />
@@ -72,7 +72,7 @@ const DevicesPage = () => {
           <p className="text-sm text-gray-500 mt-1">Manage physical devices authorized for attendance</p>
         </div>
         <button
-          className="bg-brand text-white px-4 py-2 rounded-md font-medium text-sm hover:bg-brand/90 transition-colors shadow-sm flex items-center"
+          className="bg-brand text-white px-4 py-2 rounded-md font-medium text-sm hover:bg-brand/90 transition-colors shadow-sm flex items-center justify-center self-start sm:self-auto"
           onClick={handleEnrollDevice}
         >
           <Monitor size={16} className="mr-2" />
@@ -80,8 +80,8 @@ const DevicesPage = () => {
         </button>
       </div>
 
-      <div className="flex-1 overflow-auto p-6">
-        <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden">
+      <div className="flex-1 overflow-auto p-4 sm:p-6">
+        <div className="bg-white border border-gray-200 rounded-xl shadow-sm overflow-x-auto">
           <table className="min-w-full divide-y divide-gray-200">
             <thead className="bg-gray-50">
               <tr>

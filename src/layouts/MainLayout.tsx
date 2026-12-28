@@ -131,17 +131,17 @@ const MainLayout = () => {
 
       <div className="flex-1 flex flex-col min-w-0 bg-white">
         {/* Top Header */}
-        <header className="h-[48px] border-b border-gray-200 flex items-center justify-between px-4 bg-white flex-shrink-0 relative z-20">
-          <div className="flex items-center w-64 flex-shrink-0">
+        <header className="h-[48px] border-b border-gray-200 flex items-center justify-between px-2 sm:px-4 bg-white flex-shrink-0 relative z-20 gap-2">
+          <div className="flex items-center min-w-0 flex-1 md:flex-none md:w-64">
             {/* Hamburger Button */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors mr-2 flex-shrink-0"
+              className="md:hidden p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded-md transition-colors mr-1.5 flex-shrink-0"
               aria-label="Toggle navigation menu"
             >
               {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
-            <button className="flex items-center space-x-2 hover:bg-gray-100 px-2 py-1.5 rounded-md transition-colors w-full text-left">
+            <button className="flex items-center space-x-2 hover:bg-gray-100 px-2 py-1.5 rounded-md transition-colors min-w-0 w-full text-left">
               <div className="w-5 h-5 bg-teal-600 text-white rounded text-xs flex items-center justify-center font-bold flex-shrink-0">
                 {user?.name ? user.name.charAt(0).toUpperCase() : 'M'}
               </div>
@@ -152,7 +152,7 @@ const MainLayout = () => {
             </button>
           </div>
 
-          <div className="flex-1 flex justify-center max-w-xl px-4">
+          <div className="hidden sm:flex flex-1 justify-center max-w-xl px-4">
             <div className="flex items-center w-full space-x-2">
               <div className="relative flex-1 group">
                 <Search size={14} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-gray-600 transition-colors" />
@@ -165,7 +165,7 @@ const MainLayout = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-end space-x-2 w-64 flex-shrink-0 pr-2">
+          <div className="flex items-center justify-end space-x-2 flex-shrink-0 md:w-64 pr-1 sm:pr-2">
             <ProfileDropdown />
           </div>
         </header>

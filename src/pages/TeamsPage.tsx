@@ -206,7 +206,7 @@ const TeamsPage = () => {
         </div>
 
         {/* Tabs */}
-        <div className="flex px-8 space-x-8 overflow-x-auto">
+        <div className="flex px-4 sm:px-8 space-x-4 sm:space-x-8 overflow-x-auto scrollbar-none">
           {tabs.map(tab => (
             <button
               key={tab.id}
@@ -224,14 +224,14 @@ const TeamsPage = () => {
       </div>
 
       {/* Main Content Area */}
-      <div className="flex-1 overflow-y-auto p-8">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8">
         <div className="max-w-[1200px] mx-auto bg-white rounded-xl shadow-xs border border-gray-200 overflow-hidden min-h-[500px]">
 
           {/* TAB: DIRECTORY */}
           {activeTab === 'directory' && (
             <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-[#fbfbfb]">
-                <div className="relative w-72 group">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-gray-100 bg-[#fbfbfb]">
+                <div className="relative w-full sm:w-72 group">
                   <Search size={14} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-gray-600 transition-colors" />
                   <input
                     type="text"
@@ -246,7 +246,7 @@ const TeamsPage = () => {
                 </div>
               </div>
 
-              <div className="overflow-visible pb-32">
+              <div className="overflow-x-auto pb-16 sm:pb-32">
                 {pendingInvites.length > 0 && (
                   <div className="mb-6">
                     <h3 className="px-6 py-3 text-xs font-bold text-gray-500 uppercase tracking-wider bg-gray-50/50 border-y border-gray-100">
@@ -462,8 +462,8 @@ const TeamsPage = () => {
           {/* TAB: LEFT PROFILES (EX-EMPLOYEES ARCHIVE) */}
           {activeTab === 'left_profiles' && (
             <div className="flex flex-col h-full">
-              <div className="flex items-center justify-between p-4 border-b border-gray-100 bg-[#fbfbfb]">
-                <div className="relative w-72 group">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 border-b border-gray-100 bg-[#fbfbfb]">
+                <div className="relative w-full sm:w-72 group">
                   <Search size={14} className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 group-hover:text-gray-600 transition-colors" />
                   <input
                     type="text"
@@ -488,7 +488,7 @@ const TeamsPage = () => {
                   </p>
                 </div>
               ) : (
-                <div className="overflow-visible pb-32">
+                <div className="overflow-x-auto pb-16 sm:pb-32">
                   <table className="w-full text-left border-collapse">
                     <thead>
                       <tr className="bg-white border-b border-gray-100 text-[10px] uppercase tracking-wider text-gray-400 font-bold">
@@ -629,12 +629,12 @@ const TeamsPage = () => {
 
           {/* TAB: ROLES */}
           {activeTab === 'roles' && (
-            <div className="p-8">
+            <div className="p-4 sm:p-6 md:p-8">
               <h3 className="text-base font-bold text-gray-900 mb-6 flex items-center">
                 <Shield size={18} className="mr-2 text-brand" /> Access & Permissions Matrix
               </h3>
 
-              <div className="border border-gray-200 rounded-lg overflow-hidden">
+              <div className="border border-gray-200 rounded-lg overflow-x-auto">
                 <table className="w-full text-left text-[13px]">
                   <thead>
                     <tr className="bg-gray-50 border-b border-gray-200 text-xs text-gray-500">
